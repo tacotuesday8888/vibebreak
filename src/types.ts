@@ -2,10 +2,15 @@ import type {ReactNode} from 'react';
 
 export type GameId =
 	| 'bit-stack'
+	| 'bug-invaders'
 	| 'commit-catch'
+	| 'deploy-dash'
 	| 'dodge'
 	| 'flap-fix'
+	| 'hotfix'
+	| 'lint-break'
 	| 'maze-munch'
+	| 'pr-crossing'
 	| 'snake-bytes'
 	| 'stack-sprint';
 
@@ -75,4 +80,13 @@ export type WaitCommand = {
 	args: string[];
 	command: string;
 	kind: 'wait';
+};
+
+export type AgentTool = 'claude' | 'codex';
+
+export type AgentBreakMode = 'both' | 'end' | 'off' | 'start';
+
+export type AgentOptions = {
+	breakMode: AgentBreakMode;
+	thresholdMinutes: number;
 };

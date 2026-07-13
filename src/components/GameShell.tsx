@@ -39,7 +39,7 @@ const PROGRESS_WIDTH = 24;
 const COMBO_BAR_WIDTH = 16;
 
 const formatCell = (label: string): string => {
-	if (label === '🐛' || label === '☕') {
+	if (label === '🐛' || label === '☕' || label === '☁') {
 		return `${label} `;
 	}
 

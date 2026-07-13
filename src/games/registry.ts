@@ -1,9 +1,14 @@
 import type {GameDefinition, GameId} from '../types.js';
 import {BitStackGame} from './BitStackGame.js';
+import {BugInvadersGame} from './BugInvadersGame.js';
 import {CommitCatchGame} from './CommitCatchGame.js';
+import {DeployDashGame} from './DeployDashGame.js';
 import {DodgeGame} from './DodgeGame.js';
 import {FlapFixGame} from './FlapFixGame.js';
+import {HotfixGame} from './HotfixGame.js';
+import {LintBreakGame} from './LintBreakGame.js';
 import {MazeMunchGame} from './MazeMunchGame.js';
+import {PrCrossingGame} from './PrCrossingGame.js';
 import {SnakeBytesGame} from './SnakeBytesGame.js';
 import {StackSprintGame} from './StackSprintGame.js';
 import {colors} from '../utils/theme.js';
@@ -85,6 +90,61 @@ export const games: GameDefinition[] = [
 		icon: '[]',
 		name: 'Bit Stack',
 		objective: 'Stack tiny blocks, clear rows, and avoid overflow.',
+	},
+	{
+		accent: colors.saved,
+		component: DeployDashGame,
+		controls: 'Space/W/↑ jump · S/↓ duck · collect ✓ ☕ · Q back',
+		description: 'Auto-run the deploy rails. Jump bugs, duck cloud alerts.',
+		durationSeconds: 45,
+		id: 'deploy-dash',
+		icon: '>',
+		name: 'Deploy Dash',
+		objective: 'Sprint right, jump CI failures, duck clouds, grab green checks.',
+	},
+	{
+		accent: colors.failed,
+		component: BugInvadersGame,
+		controls: 'A/D or arrows move · Space fire · Q back',
+		description: 'Shoot marching production bugs before they land.',
+		durationSeconds: 45,
+		id: 'bug-invaders',
+		icon: '*',
+		name: 'Bug Invaders',
+		objective: 'Squash bug waves and stop leaks from reaching your terminal.',
+	},
+	{
+		accent: colors.accent,
+		component: LintBreakGame,
+		controls: 'A/D or arrows move paddle · Q back',
+		description: 'Bounce a tiny fix through a wall of lint and TODOs.',
+		durationSeconds: 45,
+		id: 'lint-break',
+		icon: '=',
+		name: 'Lint Break',
+		objective: 'Clear lint bricks with the paddle and keep the fix in play.',
+	},
+	{
+		accent: colors.brand,
+		component: PrCrossingGame,
+		controls: 'WASD or arrows move · reach merge green · Q back',
+		description: 'Frogger across review traffic toward the merge line.',
+		durationSeconds: 45,
+		id: 'pr-crossing',
+		icon: '@',
+		name: 'PR Crossing',
+		objective: 'Cross review lanes, sip coffee pads, and land the merge.',
+	},
+	{
+		accent: colors.brandAlt,
+		component: HotfixGame,
+		controls: 'WASD or arrows move · Space/Enter squash · Q back',
+		description: 'Whack bugs before they escalate into full incidents.',
+		durationSeconds: 45,
+		id: 'hotfix',
+		icon: '!',
+		name: 'Hotfix',
+		objective: 'Squash 🐛 and ERR on the grid. Avoid green-check decoys.',
 	},
 ];
 

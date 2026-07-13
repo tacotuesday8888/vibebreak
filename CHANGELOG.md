@@ -2,14 +2,18 @@
 
 All notable changes to Vibebreak are documented here.
 
-## Unreleased
+## 0.4.0 - 2026-07-13
 
-- Added `wait -- <command>` mode, which runs non-interactive developer commands with a playable three-lane runner and recent command output.
+- Added five coding-themed classic mini-games: Deploy Dash (dino run), Bug Invaders, Lint Break, PR Crossing, and Hotfix.
+- Restored the Claude/Codex `agent` wrapper with default `--break=start` so Today's Break can play before a coding-agent session.
+- Added `setup` command with shell alias notes and optional side-window hook guidance.
+- Expanded the arcade to twelve games and updated help, smoke tests, and docs.
 
 ## 0.3.5 - 2026-05-10
 
 - Retuned the live CLI colors so terminal rendering looks closer to the brighter GitHub banner.
 - Removed the dimmed logo shadow row in favor of a stronger neon purple row.
+- Added `wait -- <command>` mode, which runs non-interactive developer commands with a playable three-lane runner and recent command output.
 
 ## 0.3.4 - 2026-05-10
 

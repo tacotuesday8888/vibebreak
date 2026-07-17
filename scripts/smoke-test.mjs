@@ -23,6 +23,14 @@ const expectedGameIds = [
 	'lint-break',
 	'pr-crossing',
 	'hotfix',
+	'packet-pong',
+	'dep-asteroids',
+	'semver-slide',
+	'todo-sweeper',
+	'crate-commit',
+	'echo-sequence',
+	'git-cycle',
+	'pipeline',
 ];
 
 assert.deepEqual(

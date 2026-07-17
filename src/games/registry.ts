@@ -2,15 +2,23 @@ import type {GameDefinition, GameId} from '../types.js';
 import {BitStackGame} from './BitStackGame.js';
 import {BugInvadersGame} from './BugInvadersGame.js';
 import {CommitCatchGame} from './CommitCatchGame.js';
+import {CrateCommitGame} from './CrateCommitGame.js';
+import {DepAsteroidsGame} from './DepAsteroidsGame.js';
 import {DeployDashGame} from './DeployDashGame.js';
 import {DodgeGame} from './DodgeGame.js';
+import {EchoSequenceGame} from './EchoSequenceGame.js';
 import {FlapFixGame} from './FlapFixGame.js';
+import {GitCycleGame} from './GitCycleGame.js';
 import {HotfixGame} from './HotfixGame.js';
 import {LintBreakGame} from './LintBreakGame.js';
 import {MazeMunchGame} from './MazeMunchGame.js';
+import {PacketPongGame} from './PacketPongGame.js';
+import {PipelineGame} from './PipelineGame.js';
 import {PrCrossingGame} from './PrCrossingGame.js';
+import {SemverSlideGame} from './SemverSlideGame.js';
 import {SnakeBytesGame} from './SnakeBytesGame.js';
 import {StackSprintGame} from './StackSprintGame.js';
+import {TodoSweeperGame} from './TodoSweeperGame.js';
 import {colors} from '../utils/theme.js';
 
 export const games: GameDefinition[] = [
@@ -145,6 +153,94 @@ export const games: GameDefinition[] = [
 		icon: '!',
 		name: 'Hotfix',
 		objective: 'Squash 🐛 and ERR on the grid. Avoid green-check decoys.',
+	},
+	{
+		accent: colors.saved,
+		component: PacketPongGame,
+		controls: 'W/S or ↑/↓ move paddle · Q back',
+		description: 'Pong against prod. Keep the API packet in play.',
+		durationSeconds: 45,
+		id: 'packet-pong',
+		icon: '◉',
+		name: 'Packet Pong',
+		objective: 'Volley the packet, score goals on prod, survive the rally.',
+	},
+	{
+		accent: colors.failed,
+		component: DepAsteroidsGame,
+		controls: 'A/D rotate · W thrust · Space fire · Q back',
+		description: 'Asteroids, but every rock is a dependency.',
+		durationSeconds: 45,
+		id: 'dep-asteroids',
+		icon: 'O',
+		name: 'Dep Asteroids',
+		objective: 'Spin, thrust, and blast deps before they crater your ship.',
+	},
+	{
+		accent: colors.accent,
+		component: SemverSlideGame,
+		controls: 'WASD or arrows slide · Q back',
+		description: '2048 with version tiles climbing toward LTS.',
+		durationSeconds: 45,
+		id: 'semver-slide',
+		icon: '1.0',
+		name: 'Semver Slide',
+		objective: 'Merge twin versions and climb the release ladder.',
+	},
+	{
+		accent: colors.brandAlt,
+		component: TodoSweeperGame,
+		controls: 'WASD move · Space reveal · F flag · Q back',
+		description: 'Minesweeper under a fog of TODOs and hidden bugs.',
+		durationSeconds: 45,
+		id: 'todo-sweeper',
+		icon: '░',
+		name: 'Todo Sweeper',
+		objective: 'Reveal safe cells, flag bugs, clear the backlog field.',
+	},
+	{
+		accent: colors.brand,
+		component: CrateCommitGame,
+		controls: 'WASD or arrows push · Q back',
+		description: 'Sokoban for commit crates and review pads.',
+		durationSeconds: 45,
+		id: 'crate-commit',
+		icon: '[]',
+		name: 'Crate Commit',
+		objective: 'Push [] crates onto ✓ pads and clear review rooms.',
+	},
+	{
+		accent: colors.purple,
+		component: EchoSequenceGame,
+		controls: 'WASD / 1-4 replay pads · Q back',
+		description: 'Simon-style: watch the failing path, then echo it.',
+		durationSeconds: 45,
+		id: 'echo-sequence',
+		icon: '◇',
+		name: 'Echo Sequence',
+		objective: 'Reproduce the glowing pad path without desyncing.',
+	},
+	{
+		accent: colors.brandAlt,
+		component: GitCycleGame,
+		controls: 'WASD or arrows turn · Q back',
+		description: 'Tron light-cycle with git history trails.',
+		durationSeconds: 45,
+		id: 'git-cycle',
+		icon: '◎',
+		name: 'Git Cycle',
+		objective: 'Ride a neon commit trail and force the rival to crash.',
+	},
+	{
+		accent: colors.saved,
+		component: PipelineGame,
+		controls: 'WASD move · Space place · R rotate · Q back',
+		description: 'Pipe Mania for CI: connect git all the way to prod.',
+		durationSeconds: 45,
+		id: 'pipeline',
+		icon: '═',
+		name: 'Pipeline',
+		objective: 'Place and rotate pipes so flow reaches prod without leaks.',
 	},
 ];
 

@@ -12,6 +12,8 @@ type ShellBanner = {
 	text: string;
 };
 
+export type EmptyStyle = 'dot' | 'star' | 'blank' | 'scan';
+
 type GameShellProps = {
 	accent: InkColor;
 	banner?: ShellBanner | null;
@@ -21,6 +23,8 @@ type GameShellProps = {
 	controls: string;
 	durationSeconds: number;
 	elapsedMs: number;
+	emptyStyle?: EmptyStyle;
+	flavor?: string;
 	flash?: 'bad' | 'good' | null;
 	message: string;
 	objective: string;
@@ -38,12 +42,57 @@ const CELL_WIDTH = 3;
 const PROGRESS_WIDTH = 24;
 const COMBO_BAR_WIDTH = 16;
 
+const WIDE_GLYPHS = new Set([
+	'🐛',
+	'☕',
+	'☁',
+	'◉',
+	'★',
+	'☆',
+	'✓',
+	'✗',
+	'█',
+	'░',
+	'═',
+	'║',
+	'╔',
+	'╗',
+	'╚',
+	'╝',
+	'╠',
+	'╣',
+	'╦',
+	'╩',
+	'╬',
+	'┊',
+]);
+
 const formatCell = (label: string): string => {
-	if (label === '🐛' || label === '☕' || label === '☁') {
+	if (WIDE_GLYPHS.has(label)) {
 		return `${label} `;
 	}
 
+	if (label.length >= 3) {
+		return label.slice(0, 3);
+	}
+
 	return label.padEnd(3, ' ').slice(0, 3);
+};
+
+const emptyCellText = (style: EmptyStyle, x: number, y: number): string => {
+	if (style === 'blank') {
+		return '   ';
+	}
+
+	if (style === 'star') {
+		return (x * 3 + y * 7) % 11 === 0 ? ' · ' : '   ';
+	}
+
+	if (style === 'scan') {
+		return y % 2 === 0 ? ' · ' : '   ';
+	}
+
+	return ' · ';
 };
 
 const borderColor = (
@@ -206,6 +255,8 @@ export const GameShell = ({
 	controls,
 	durationSeconds,
 	elapsedMs,
+	emptyStyle = 'dot',
+	flavor,
 	flash = null,
 	message,
 	objective,
@@ -228,6 +279,11 @@ export const GameShell = ({
 					✦ VIBEBREAK // {title}
 				</Text>
 				<Text dimColor>{objective}</Text>
+				{flavor ? (
+					<Text color={colors.brandAlt} dimColor>
+						// {flavor}
+					</Text>
+				) : null}
 				<Text>
 					<StatChip accent={accent} label="Score" value={score} />
 					{bestScore === undefined ? null : (
@@ -273,7 +329,7 @@ export const GameShell = ({
 							if (cell.label === ' ') {
 								return (
 									<Text key={cellIndex} dimColor>
-										{' · '}
+										{emptyCellText(emptyStyle, cellIndex, rowIndex)}
 									</Text>
 								);
 							}

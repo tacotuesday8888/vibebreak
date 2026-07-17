@@ -2,6 +2,12 @@
 
 All notable changes to Vibebreak are documented here.
 
+## 0.5.0 - 2026-07-17
+
+- Grew the arcade to **20** coding-themed classic games.
+- Added Packet Pong, Dep Asteroids, Semver Slide, Todo Sweeper, Crate Commit, Echo Sequence, Git Cycle, and Pipeline.
+- Added a shared sprite/atmosphere toolkit (`sprites.ts`) and GameShell upgrades (`emptyStyle`, `flavor`, wider glyph support) for stronger terminal visuals.
+
 ## 0.4.0 - 2026-07-13
 
 - Added five coding-themed classic mini-games: Deploy Dash (dino run), Bug Invaders, Lint Break, PR Crossing, and Hotfix.

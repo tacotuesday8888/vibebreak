@@ -95,15 +95,26 @@ Each round is short, keyboard-simple, coding-themed, and built for quick replay.
 | Lint Break | `lint-break` | Breakout | Clear lint / TODO bricks with a bouncing fix. |
 | PR Crossing | `pr-crossing` | Frogger | Cross review traffic and reach the merge line. |
 | Hotfix | `hotfix` | Whack-a-mole | Squash bugs on a grid before they escalate. |
+| Packet Pong | `packet-pong` | Pong | Volley the API packet against prod. |
+| Dep Asteroids | `dep-asteroids` | Asteroids | Blast dependency rocks before they crater the ship. |
+| Semver Slide | `semver-slide` | 2048 | Merge version tiles toward LTS. |
+| Todo Sweeper | `todo-sweeper` | Minesweeper | Reveal safe cells; flag hidden bugs. |
+| Crate Commit | `crate-commit` | Sokoban | Push commit crates onto review pads. |
+| Echo Sequence | `echo-sequence` | Simon | Watch the failing path, then echo it. |
+| Git Cycle | `git-cycle` | Tron | Ride neon history trails; force the rival to crash. |
+| Pipeline | `pipeline` | Pipe Mania | Connect git to prod before the flow leaks. |
 
 Run a specific game:
 
 ```bash
-vibebreak-arcade play deploy-dash
-vibebreak-arcade play bug-invaders
-vibebreak-arcade play lint-break
-vibebreak-arcade play pr-crossing
-vibebreak-arcade play hotfix
+vibebreak-arcade play packet-pong
+vibebreak-arcade play dep-asteroids
+vibebreak-arcade play semver-slide
+vibebreak-arcade play todo-sweeper
+vibebreak-arcade play crate-commit
+vibebreak-arcade play echo-sequence
+vibebreak-arcade play git-cycle
+vibebreak-arcade play pipeline
 ```
 
 ## Commands
@@ -241,7 +252,7 @@ Emoji rendering depends on your terminal font. If `🐛` or `☕` look misaligne
 
 ## Project Status
 
-- Latest stable npm release: `vibebreak-arcade@0.4.0`
+- Latest stable npm release: `vibebreak-arcade@0.5.0`
 - Release history: [CHANGELOG.md](CHANGELOG.md)
 - CI: `npm test` and `npm pack --dry-run`
 - License: MIT

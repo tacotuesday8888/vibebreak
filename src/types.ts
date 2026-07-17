@@ -4,15 +4,23 @@ export type GameId =
 	| 'bit-stack'
 	| 'bug-invaders'
 	| 'commit-catch'
+	| 'crate-commit'
+	| 'dep-asteroids'
 	| 'deploy-dash'
 	| 'dodge'
+	| 'echo-sequence'
 	| 'flap-fix'
+	| 'git-cycle'
 	| 'hotfix'
 	| 'lint-break'
 	| 'maze-munch'
+	| 'packet-pong'
+	| 'pipeline'
 	| 'pr-crossing'
+	| 'semver-slide'
 	| 'snake-bytes'
-	| 'stack-sprint';
+	| 'stack-sprint'
+	| 'todo-sweeper';
 
 export type InkColor =
 	| 'blue'
